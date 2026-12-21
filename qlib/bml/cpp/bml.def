@@ -29,31 +29,41 @@ EXPORTS
 	bml_seed_ranlux64_4_01 ; 1
 	bml_seed_ranlux24 ; 1
 	bml_seed_ranlux48 ; 1
+	bml_seed_del ; 1
+	bml_seed_list ; 1
+	bml_seed_clear ; 1
 	;;
 	bml_rand_bernoulli ; 1
 	bml_rand_beta ; 2
 	bml_rand_binomial ; 2
 	bml_rand_cauchy ; 2
 	bml_rand_chi_squared ; 1
+	bml_rand_discrete ; 1
 	bml_rand_exponential ; 1
 	bml_rand_extreme_value ; 2
 	bml_rand_fisher_f ; 2
 	bml_rand_gamma ; 2
 	bml_rand_geometric ; 1
+	bml_rand_hyperexponential ; 2
 	bml_rand_laplace ; 2
 	bml_rand_lognormal ; 2
 	bml_rand_negative_binomial ; 2
 	bml_rand_non_central_chi_squared ; 2
 	bml_rand_normal ; 2
+	bml_rand_piecewise_constant ; 2
+	bml_rand_piecewise_linear ; 2
 	bml_rand_poisson ; 1
 	bml_rand_student_t ; 1
-	bml_rand_triangle ; 2
+	bml_rand_triangle ; 3
+	bml_rand_uniform_01 ; 1
 	bml_rand_uniform_int ; 2
 	bml_rand_uniform_real ; 2
 	bml_rand_uniform_smallint ; 2
 	bml_rand_weibull ; 2
-	bml_rand_delete0 ; 1
-	bml_rand_generate0 ; 3
+	bml_rand_del ; 1
+	bml_rand_list ; 1
+	bml_rand_clear ; 1
+	bml_rand_generate ; 3
 	;;
 	bml_dist_arcsine ; 2
 	bml_dist_bernoulli ; 1
@@ -62,16 +72,16 @@ EXPORTS
 	bml_dist_cauchy ; 2
 	bml_dist_chi_squared ; 1
 	bml_dist_exponential ; 1
-	bml_dist_holtsmark ; 2
 	bml_dist_extreme_value ; 2
 	bml_dist_fisher_f ; 2
-	bml_dist_gamma ; 1
-	bml_dist_geometric ; 2
+	bml_dist_gamma ; 2
+	bml_dist_geometric ; 1
+	bml_dist_holtsmark ; 2
 	bml_dist_hypergeometric ; 3
 	bml_dist_inverse_chi_squared ; 2
 	bml_dist_inverse_gamma ; 2
 	bml_dist_inverse_gaussian ; 2
-	bml_dist_kolmogorov_smirnov ; 2
+	bml_dist_kolmogorov_smirnov ; 1
 	bml_dist_landau ; 2
 	bml_dist_laplace ; 2
 	bml_dist_logistic ; 2
@@ -79,9 +89,9 @@ EXPORTS
 	bml_dist_mapairy ; 2
 	bml_dist_negative_binomial ; 2
 	bml_dist_non_central_beta ; 3
+	bml_dist_non_central_chi_squared ; 2
+	bml_dist_non_central_f ; 3
 	bml_dist_non_central_t ; 2
-	bml_dist_non_central_chi_squared ; 3
-	bml_dist_non_central_f ; 2
 	bml_dist_normal ; 2
 	bml_dist_pareto ; 2
 	bml_dist_poisson ; 1
@@ -92,35 +102,95 @@ EXPORTS
 	bml_dist_triangular ; 3
 	bml_dist_uniform ; 2
 	bml_dist_weibull ; 2
-
-	bml_dist_cdf0 ; 2
-	bml_dist_cdf_comp0 ; 2
-	bml_dist_pdf0 ; 2
-	bml_dist_quantile0 ; 2
-	bml_dist_quantile_comp0 ; 2
-	bml_dist_hazard0 ; 2
-	bml_dist_chf0 ; 2
-	bml_dist_mean0 ; 1
-	bml_dist_median0 ; 1
-	bml_dist_mode0 ; 1
-	bml_dist_standard_deviation0 ; 1
-	bml_dist_variance0 ; 1
-	bml_dist_skewness0 ; 1
-	bml_dist_kurtosis0 ; 1
+	bml_dist_cdf ; 2
+	bml_dist_cdf_comp ; 2
+	bml_dist_pdf ; 2
+	bml_dist_quantile ; 2
+	bml_dist_quantile_comp ; 2
+	bml_dist_hazard ; 2
+	bml_dist_chf ; 2
+	bml_dist_mean ; 1
+	bml_dist_median ; 1
+	bml_dist_mode ; 1
+	bml_dist_standard_deviation ; 1
+	bml_dist_variance ; 1
+	bml_dist_skewness ; 1
+	bml_dist_kurtosis ; 1
+	bml_dist_kurtosis_excess ; 1
+	bml_dist_support ; 1
+	bml_dist_range ; 1
+	bml_dist_del ; 1
+	bml_dist_list ; 1
+	bml_dist_clear ; 1
 	;;
 	bml_stat_mean ; 1
 	bml_stat_variance ; 1
+	bml_stat_sample_variance ; 1
+	bml_stat_mean_and_sample_variance ; 1
 	bml_stat_skewness ; 1
 	bml_stat_kurtosis ; 1
+	bml_stat_excess_kurtosis ; 1
 	bml_stat_first_four_moments ; 1
 	bml_stat_median ; 1
 	bml_stat_interquartile_range ; 1
+	bml_stat_median_absolute_deviation ; 1
 	bml_stat_gini_coefficient ; 1
+	bml_stat_sample_gini_coefficient ; 1
+	bml_stat_absolute_gini_coefficient ; 1
+	bml_stat_mode ; 1
 	bml_stat_covariance ; 2
 	bml_stat_means_and_covariance ; 2
 	bml_stat_correlation_coefficient ; 2
+	bml_stat_chatterjee_correlation ; 2
+	bml_stat_simple_ordinary_least_squares ; 2
+	bml_stat_simple_ordinary_least_squares_with_R_squared ; 2
+	bml_stat_one_sample_t_test ; 2
+	bml_stat_two_sample_t_test ; 2
+	bml_stat_paired_samples_t_test ; 2
+	bml_stat_one_sample_z_test ; 3
+	bml_stat_two_sample_z_test ; 2
+	bml_stat_anderson_darling_normality_statistic ; 1
+	bml_stat_ljung_box ; 2
+	bml_stat_runs_above_and_below_median ; 1
 	;;
 	bml_spfn_erf ; 1
 	bml_spfn_erfc ; 1
-	;;
-	bml_api_dot_ ; 2
+	bml_spfn_erf_inv ; 1
+	bml_spfn_erfc_inv ; 1
+	bml_spfn_tgamma ; 1
+	bml_spfn_lgamma ; 1
+	bml_spfn_digamma ; 1
+	bml_spfn_trigamma ; 1
+	bml_spfn_polygamma ; 2
+	bml_spfn_tgamma_ratio ; 2
+	bml_spfn_tgamma_lower ; 2
+	bml_spfn_tgamma_upper ; 2
+	bml_spfn_gamma_p ; 2
+	bml_spfn_gamma_q ; 2
+	bml_spfn_gamma_p_inv ; 2
+	bml_spfn_gamma_q_inv ; 2
+	bml_spfn_beta ; 2
+	bml_spfn_ibeta ; 3
+	bml_spfn_ibetac ; 3
+	bml_spfn_ibeta_inv ; 3
+	bml_spfn_ibetac_inv ; 3
+	bml_spfn_cyl_bessel_j ; 2
+	bml_spfn_cyl_bessel_y ; 2
+	bml_spfn_cyl_bessel_i ; 2
+	bml_spfn_cyl_bessel_k ; 2
+	bml_spfn_zeta ; 1
+	bml_spfn_lambert_w0 ; 1
+	bml_spfn_lambert_wm1 ; 1
+	bml_spfn_owens_t ; 2
+	bml_spfn_expint ; 1
+	bml_spfn_factorial ; 1
+	bml_spfn_binomial_coefficient ; 2
+	bml_spfn_rising_factorial ; 2
+	bml_spfn_falling_factorial ; 2
+	bml_spfn_expm1 ; 1
+	bml_spfn_log1p ; 1
+	bml_spfn_cbrt ; 1
+	bml_spfn_hypot ; 2
+	bml_spfn_sinc_pi ; 1
+	bml_spfn_logaddexp ; 2
+	bml_spfn_logsumexp ; 1

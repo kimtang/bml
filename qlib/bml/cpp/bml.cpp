@@ -1,10 +1,12 @@
+#include <boost/version.hpp>
+#include <kdb/kdb.hpp>
 
+extern "C" {
 
-# include <kdb/kdb.hpp>
-
-namespace qtype = kx::qtype;
-
-kx::K bml_api_dot_(kx::K a1, kx::K a2)
-{
-	return kx::dot(a1, a2);
+__declspec(dllexport) kx::K bml_boost_version(kx::K /*ignored*/) {
+    return kx::guard([]() -> kx::K {
+        return kx::kp(BOOST_LIB_VERSION);
+    });
 }
+
+} // extern "C"

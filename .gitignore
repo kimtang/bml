@@ -1,6 +1,22 @@
-qlib/bml/cpp/.idea
-qlib/bml/cpp/.vs
-qlib/bml/cpp/cmake-build-debug
-qlib/bml/cpp/cmake-build-release
-qlib/bml/cpp/bin
-qlib/bml/cpp/out
+# Build & binary outputs
+qlib/bml/cpp/out/
+qlib/bml/cpp/bin/
+qlib/bml/cpp/cmake-build-debug/
+qlib/bml/cpp/cmake-build-release/
+qlib/bml/cpp/cmake-build-*/
+CMakeUserPresets.json
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.tlog
+
+# IDE & OS metadata
+qlib/bml/cpp/.vs/
+qlib/bml/cpp/.idea/
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
