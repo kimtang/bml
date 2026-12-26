@@ -101,6 +101,20 @@
       ((0#0f) ~ .bml.spfn.hypot[1f; ()]) and
       ((0#0f) ~ .bml.spfn.ibeta[2f; 3f; ()])
       }]
+    .qtx.shouldFail[`14;"spfn.sinh overflows cleanly at 800";"overflow*";{.bml.spfn.sinh 800f}]
+    .qtx.shouldFail[`15;"spfn.cosh overflows cleanly at 800";"overflow*";{.bml.spfn.cosh 800f}]
+    .qtx.shouldTrue[`16;"all 7 new spfn ops handle empty list, exact +/-inf limits, and reject NaN/bad types";{
+      fns:(.bml.spfn.sinh; .bml.spfn.cosh; .bml.spfn.tanh; .bml.spfn.ncdf; .bml.spfn.npdf; .bml.spfn.sigmoid; .bml.spfn.softplus);
+      okEmpty:all {(0#0f) ~ x ()} each fns;
+      okNan:all {@[{x 0n; 0b}; x; {1b}]} each fns;
+      okSym:all {@[{x `a; 0b}; x; {1b}]} each fns;
+      okLim:(1f ~ .bml.spfn.tanh 0w) and (-1f ~ .bml.spfn.tanh -0w) and
+            (1f ~ .bml.spfn.ncdf 0w) and (0f ~ .bml.spfn.ncdf -0w) and
+            (0f ~ .bml.spfn.npdf 0w) and (0f ~ .bml.spfn.npdf -0w) and
+            (1f ~ .bml.spfn.sigmoid 0w) and (0f ~ .bml.spfn.sigmoid -0w) and
+            (0w ~ .bml.spfn.softplus 0w) and (0f ~ .bml.spfn.softplus -0w);
+      okEmpty and okNan and okSym and okLim
+      }]
     .qtx.nil
     ]
   .qtx.testCase[`stress_and_reload;"1000-handle churn and idempotent module reload"][

@@ -1,22 +1,46 @@
-# Build & binary outputs
-qlib/bml/cpp/out/
-qlib/bml/cpp/bin/
-qlib/bml/cpp/cmake-build-debug/
-qlib/bml/cpp/cmake-build-release/
-qlib/bml/cpp/cmake-build-*/
+# Build & CMake / Rust outputs
+qlib/*/cpp/out/
+qlib/*/cpp/bin/
+qlib/*/cpp/build/
+qlib/*/cpp/cmake-build-*/
+qlib/*/cpp/.vs/
+qlib/*/cpp/.idea/
+build/
+out/
+bin/
+target/
+vcpkg_installed/
+cmake-build-*/
 CMakeUserPresets.json
+
+# Compiled binaries & linker artifacts (source-only repo convention)
+*.dll
+*.lib
+*.so
+*.dylib
+*.a
+*.o
 *.obj
 *.pdb
 *.ilk
 *.exp
 *.tlog
+*.exe
+*.xll
 
-# IDE & OS metadata
-qlib/bml/cpp/.vs/
-qlib/bml/cpp/.idea/
+# IDE, OS, Python & temp locks
 .vs/
 .idea/
+.vscode/
 *.user
 *.suo
+*.sublime-project
+*.sublime-workspace
+__pycache__/
+*.py[cod]
+~$*.xlsx
+*.log
+*.tmp
+*.bak
 .DS_Store
 Thumbs.db

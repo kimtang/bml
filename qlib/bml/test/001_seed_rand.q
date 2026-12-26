@@ -10,7 +10,7 @@
     .qtx.shouldTrue[`1;"summary covers seed, rand, dist, stat, spfn";{
       s:.bml.summary[];
       modes:asc distinct exec mode from s;
-      (modes ~ asc `seed`rand`dist`stat`spfn) and (191 = count s)
+      (modes ~ asc `seed`rand`dist`stat`spfn) and (198 = count s)
       }]
     .qtx.nil
     ]

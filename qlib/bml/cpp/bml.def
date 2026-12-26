@@ -194,3 +194,10 @@ EXPORTS
 	bml_spfn_sinc_pi ; 1
 	bml_spfn_logaddexp ; 2
 	bml_spfn_logsumexp ; 1
+	bml_spfn_sinh ; 1
+	bml_spfn_cosh ; 1
+	bml_spfn_tanh ; 1
+	bml_spfn_ncdf ; 1
+	bml_spfn_npdf ; 1
+	bml_spfn_sigmoid ; 1
+	bml_spfn_softplus ; 1

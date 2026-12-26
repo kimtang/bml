@@ -72,3 +72,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1 -BuildType Debug
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1 -File 002_dist
 ```
+
+
+## Interactive Excel Showcase
+
+An interactive, macro-free `mxl` + `mxr` (`ggplot2`) workbook calling `.bml.*` APIs directly lives in [excel_demo/README.md](excel_demo/README.md) (`excel_demo/bml_demo.xlsx`, default port `9101`).

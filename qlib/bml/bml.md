@@ -38,7 +38,7 @@ x:.bml.rand.generate[s;r;1000]
   - `.bml.rand` — 27 Boost.Random distributions + `generate`, `del`, `list`, `clear`
   - `.bml.dist` — 37 Boost.Math analytical distributions + 17 evaluators/properties + `del`, `list`, `clear`
   - `.bml.stat` — 29 univariate, bivariate, OLS regression, and hypothesis test functions
-  - `.bml.spfn` — 41 special, combinatorial, and elementary numerical functions
+  - `.bml.spfn` — 48 special, hyperbolic, normal, ML activation, combinatorial, and elementary numerical functions
 - **RAII Handles:** `.bml.seed.*`, `.bml.rand.*`, and `.bml.dist.*` constructors return opaque 64-bit monotonic `long` handles backed by RAII registries (no raw pointer truncation or leaks). Release handles with `<ns>.del h`, `<ns>.clear[]`, or `.bml.clearAll[]`, and inspect active handles with `<ns>.list[]`.
 - **Input Coercion & Broadcasting:**
   - Scalar parameters accept `boolean`, `short`, `int`, `long`, `real`, and `float` atoms where numeric floats are expected, and integer atoms (`boolean`/`short`/`int`/`long`) where integer counts/handles are expected.
@@ -107,9 +107,10 @@ Sampling & lifecycle: `.bml.rand.generate[seedH; distH; n]`, `.bml.rand.del[h]`,
 - **Bivariate & OLS (`[x; y]`):** `covariance`, `means_and_covariance` (`` `m1`m2`cov ``), `correlation_coefficient`, `chatterjee_correlation`, `simple_ordinary_least_squares` (`` `intercept`slope ``), `simple_ordinary_least_squares_with_R_squared` (`` `intercept`slope`r_squared ``).
 - **Hypothesis Tests:** `one_sample_t_test[x; mu0]` (`` `t`p ``), `two_sample_t_test[x; y]` (`` `t`p ``), `paired_samples_t_test[x; y]` (`` `t`p ``), `one_sample_z_test[x; mu0; sd0]` (`` `z`p ``), `two_sample_z_test[x; y]` (`` `z`p ``), `anderson_darling_normality_statistic[x]`, `ljung_box[x; lags]` (`` `q`p ``), `runs_above_and_below_median[x]` (`` `z`p ``).
 
-### `.bml.spfn` (41 Functions)
+### `.bml.spfn` (48 Functions)
 
 - **Error:** `erf[x]`, `erfc[x]`, `erf_inv[x]`, `erfc_inv[x]`.
+- **Hyperbolic, Normal, & Activations:** `sinh[x]`, `cosh[x]`, `tanh[x]`, `ncdf[x]`, `npdf[x]`, `sigmoid[x]`, `softplus[x]`.
 - **Gamma / Polygamma:** `tgamma[x]`, `lgamma[x]`, `digamma[x]`, `trigamma[x]`, `polygamma[n;x]`, `tgamma_ratio[a;b]`, `tgamma_lower[a;z]`, `tgamma_upper[a;z]`, `gamma_p[a;z]`, `gamma_q[a;z]`, `gamma_p_inv[a;p]`, `gamma_q_inv[a;q]`.
 - **Beta:** `beta[a;b]`, `ibeta[a;b;x]`, `ibetac[a;b;x]`, `ibeta_inv[a;b;p]`, `ibetac_inv[a;b;q]`.
 - **Bessel:** `cyl_bessel_j[v;x]`, `cyl_bessel_y[v;x]`, `cyl_bessel_i[v;x]`, `cyl_bessel_k[v;x]`.

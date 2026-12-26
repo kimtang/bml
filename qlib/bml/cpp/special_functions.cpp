@@ -331,4 +331,66 @@ kx::K bml_spfn_logsumexp(kx::K x_) {
     });
 }
 
+// ---- Hyperbolic, Normal, & ML Activations ----------------------------------
+
+kx::K bml_spfn_sinh(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        return kx::map_unary(x_, [](double v) {
+            const double r = std::sinh(v);
+            if (!std::isfinite(r)) throw std::overflow_error("overflow: sinh");
+            return r;
+        });
+    });
+}
+
+kx::K bml_spfn_cosh(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        return kx::map_unary(x_, [](double v) {
+            const double r = std::cosh(v);
+            if (!std::isfinite(r)) throw std::overflow_error("overflow: cosh");
+            return r;
+        });
+    });
+}
+
+kx::K bml_spfn_tanh(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        return kx::map_unary(x_, [](double v) { return std::tanh(v); });
+    });
+}
+
+kx::K bml_spfn_ncdf(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        constexpr double kInvSqrt2 = 0.70710678118654752440084436210485;
+        return kx::map_unary(x_, [](double v) { return 0.5 * boost::math::erfc(-v * kInvSqrt2); });
+    });
+}
+
+kx::K bml_spfn_npdf(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        constexpr double kInvSqrt2Pi = 0.39894228040143267793994605993438;
+        return kx::map_unary(x_, [](double v) { return kInvSqrt2Pi * std::exp(-0.5 * v * v); });
+    });
+}
+
+kx::K bml_spfn_sigmoid(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        return kx::map_unary(x_, [](double v) {
+            if (v >= 0.0) {
+                return 1.0 / (1.0 + std::exp(-v));
+            }
+            const double e = std::exp(v);
+            return e / (1.0 + e);
+        });
+    });
+}
+
+kx::K bml_spfn_softplus(kx::K x_) {
+    return kx::guard([&]() -> kx::K {
+        return kx::map_unary(x_, [](double v) {
+            return (v > 0.0 ? v : 0.0) + boost::math::log1p(std::exp(-std::abs(v)));
+        });
+    });
+}
+
 } // extern "C"

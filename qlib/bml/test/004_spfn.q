@@ -1,6 +1,6 @@
 .import.require`bml;
 
-.qtx.testSuiter[`bml_spfn;`repo`lib`file!`bml`bml`004_spfn;"test all 41 Boost.Math special functions, identities, and broadcasting"]
+.qtx.testSuiter[`bml_spfn;`repo`lib`file!`bml`bml`004_spfn;"test all 48 Boost.Math special functions, identities, and broadcasting"]
   .qtx.testCase[`error_funcs;"erf, erfc, erf_inv, erfc_inv"][
     .qtx.shouldTrue[`0;"atom/vector evaluation and exact inverse identities";{
       xs:-1 -0.5 0 0.5 1f;
@@ -86,6 +86,30 @@
       (1e-12 > abs 1f - .bml.spfn.sinc_pi 0f) and
       (1e-12 > abs (log 2f) - .bml.spfn.logaddexp[0f;0f]) and
       (1e-12 > abs (1000f + log 3f) - .bml.spfn.logsumexp 1000 1000 1000f)
+      }]
+    .qtx.shouldTrue[`2;"sinh, cosh, tanh, ncdf, npdf, sigmoid, softplus identities and overflow safety";{
+      xs:-2 -0.5 0 0.5 2f;
+      sh:.bml.spfn.sinh xs;
+      ch:.bml.spfn.cosh xs;
+      th:.bml.spfn.tanh xs;
+      d:.bml.dist.normal[0f;1f];
+      cRef:.bml.dist.cdf[d; xs];
+      pRef:.bml.dist.pdf[d; xs];
+      .bml.dist.del d;
+      sg:.bml.spfn.sigmoid xs;
+      sp:.bml.spfn.softplus xs;
+      (-9h = type .bml.spfn.ncdf 0) and
+      (all 1e-12 > abs 1f - (ch * ch) - sh * sh) and
+      (all 1e-12 > abs th - sh % ch) and
+      (all 1e-12 > abs cRef - .bml.spfn.ncdf xs) and
+      (all 1e-12 > abs pRef - .bml.spfn.npdf xs) and
+      (1e-12 > abs 0.5 - .bml.spfn.ncdf 0f) and
+      (all 1e-12 > abs 1f - sg + .bml.spfn.sigmoid neg xs) and
+      (1e-12 > abs (log 2f) - .bml.spfn.softplus 0f) and
+      (1e-12 > abs 1f - .bml.spfn.sigmoid 100f) and
+      (1e-12 > abs .bml.spfn.sigmoid -100f) and
+      (1e-12 > abs 100f - .bml.spfn.softplus 100f) and
+      (1e-12 > abs .bml.spfn.softplus -100f)
       }]
     .qtx.nil
     ]
